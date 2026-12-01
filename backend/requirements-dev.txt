@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+fakeredis>=2.23
+eth-tester[py-evm]>=0.12.0b1

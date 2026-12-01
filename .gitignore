@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.db
+# node
+node_modules/
+dist/
+contracts/artifacts/
+contracts/cache/
+contracts/deployments/localhost.json
+contracts/deployments/hardhat.json
+# secrets
+.env
+.env.*
+!.env.example

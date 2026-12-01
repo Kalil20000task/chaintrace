@@ -1,0 +1,851 @@
+{
+ "description": "Synthetic ChainTrace demo data - all addresses invented except public service labels from labels.csv.",
+ "scenarios": [
+  {
+   "key": "eth_clean",
+   "address": "0xc965fdcedcc43246372bc31d0ead94782a2688e8",
+   "chain": "ethereum",
+   "title": "Everyday wallet",
+   "description": "Salary from an exchange, small payments, deposits back to the exchange. Shows the deposit-address clustering heuristic (a second wallet uses the same exchange deposit address).",
+   "expected_level": "low"
+  },
+  {
+   "key": "eth_mixer",
+   "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+   "chain": "ethereum",
+   "title": "Mixer withdrawals",
+   "description": "Receives 22 ETH from Tornado Cash pools and forwards almost all of it within the hour.",
+   "expected_level": "high"
+  },
+  {
+   "key": "eth_sanctions",
+   "address": "0x491e3225b20bfb6a9ab4b4c14eb2e17503bd0108",
+   "chain": "ethereum",
+   "title": "Sanctions proximity",
+   "description": "Received funds from an intermediary that was paid directly by a sanctioned entity (2 hops).",
+   "expected_level": "medium"
+  },
+  {
+   "key": "eth_hack",
+   "address": "0x7fe1c75836690fa638117e69e9cf039283ed1d2f",
+   "chain": "ethereum",
+   "title": "Exploit proceeds",
+   "description": "Paid directly by a DeFi exploiter, then sends funds to Tornado Cash and onwards within 30 minutes.",
+   "expected_level": "critical"
+  },
+  {
+   "key": "eth_sanctioned",
+   "address": "0x1c25675d941fab33291f0f4941965c021aa88bf6",
+   "chain": "ethereum",
+   "title": "Sanctioned address",
+   "description": "An address on a sanctions list: always scored 100 (critical).",
+   "expected_level": "critical"
+  },
+  {
+   "key": "btc_peel",
+   "address": "bc1qrh8t8gnau7v3vhumvf2zm0knjp6rpd8a",
+   "chain": "bitcoin",
+   "title": "Peel chain",
+   "description": "Darknet-market funds, then a chain of 5 small 'peeled' payments, each time moving the rest to a fresh address.",
+   "expected_level": "high"
+  },
+  {
+   "key": "btc_cluster",
+   "address": "bc1qaj033k6yhg8pv0zxgf965ltmuqmp5rkt",
+   "chain": "bitcoin",
+   "title": "Wallet clustering",
+   "description": "Three addresses spent together in one transaction (multi-input heuristic) plus a fresh change address; part of the wallet's funds came from a CoinJoin.",
+   "expected_level": "medium"
+  },
+  {
+   "key": "btc_clean",
+   "address": "bc1qca60prx6u9wlgklvn4mcnayas9frhpv6",
+   "chain": "bitcoin",
+   "title": "Savings wallet",
+   "description": "Bought on an exchange and moved to cold storage.",
+   "expected_level": "low"
+  }
+ ],
+ "labels": [
+  {
+   "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+   "chain": "ethereum",
+   "name": "Demo Exchange hot wallet",
+   "category": "exchange",
+   "source": "demo dataset"
+  },
+  {
+   "address": "0x1c25675d941fab33291f0f4941965c021aa88bf6",
+   "chain": "ethereum",
+   "name": "Sanctioned entity (demo)",
+   "category": "sanctioned",
+   "source": "demo dataset"
+  },
+  {
+   "address": "0x9b2e52413e459e10f76c5a5bd41c968785c3064a",
+   "chain": "ethereum",
+   "name": "DeFi bridge exploiter (demo)",
+   "category": "hack",
+   "source": "demo dataset"
+  },
+  {
+   "address": "bc1q30kf6u33xsqmxd8jmk7382lzpglw4usz",
+   "chain": "bitcoin",
+   "name": "Darknet market (demo)",
+   "category": "darknet",
+   "source": "demo dataset"
+  },
+  {
+   "address": "bc1q4qgmzn9532203cem75p7xlk6337epqw5",
+   "chain": "bitcoin",
+   "name": "Demo Exchange (BTC)",
+   "category": "exchange",
+   "source": "demo dataset"
+  },
+  {
+   "address": "bc1qqn395wfkmd92tk7p8wvk4u4requ9tfkp",
+   "chain": "bitcoin",
+   "name": "CoinJoin mixer (demo)",
+   "category": "mixer",
+   "source": "demo dataset"
+  }
+ ],
+ "transactions": [
+  {
+   "tx_hash": "0x5a94b9724ec4bf8111bfe1e0f998eebcfbeba78efaa74f4a327ee9f9d479f15f",
+   "chain": "ethereum",
+   "timestamp": 1761955200,
+   "inputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 3.2
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xc965fdcedcc43246372bc31d0ead94782a2688e8",
+     "value": 3.2
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x3ef391cf73ef085f078c8eab9c2155dbf839aac653ff66ebe12bb09e058648f5",
+   "chain": "ethereum",
+   "timestamp": 1762214400,
+   "inputs": [
+    {
+     "address": "0xc965fdcedcc43246372bc31d0ead94782a2688e8",
+     "value": 0.02
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x2cc3a005d60c1c48c6af8b7fde0d4701bca50184",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xb0d31b471dfb26487f867ffe66eff421071167bec4da0fbad50d9b87ab64cb7f",
+   "chain": "ethereum",
+   "timestamp": 1762387200,
+   "inputs": [
+    {
+     "address": "0xc965fdcedcc43246372bc31d0ead94782a2688e8",
+     "value": 0.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x2bd4e5755bee91681d0a4c20517c97a905943949",
+     "value": 0.9
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x0f66da4eb67544b3031eb10e43b08d4309b1da6601dccf2754f3cf4c004f493a",
+   "chain": "ethereum",
+   "timestamp": 1762732800,
+   "inputs": [
+    {
+     "address": "0xc965fdcedcc43246372bc31d0ead94782a2688e8",
+     "value": 1.5
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xa282dc2473ce065596172c0b392a482c397268f3",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x425ad2939b249c2e663a005807a354c1f0a3f88f7c9e8871ab599deade2b86eb",
+   "chain": "ethereum",
+   "timestamp": 1762740000,
+   "inputs": [
+    {
+     "address": "0x3611cd6ed583ed52ce5a738c03fa4de945c0a62d",
+     "value": 0.7
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xa282dc2473ce065596172c0b392a482c397268f3",
+     "value": 0.7
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x339bf91238542992bc1971a39bbeb621000d2250b661ba6dcb59603f9f3da20d",
+   "chain": "ethereum",
+   "timestamp": 1762743600,
+   "inputs": [
+    {
+     "address": "0xa282dc2473ce065596172c0b392a482c397268f3",
+     "value": 2.2
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 2.2
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x26169cbda0a13337cabde258ebf19e84f8798aab0bf945e47c6692dbf4ec0446",
+   "chain": "ethereum",
+   "timestamp": 1762128000,
+   "inputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 1.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x3611cd6ed583ed52ce5a738c03fa4de945c0a62d",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xc8fd9cf074c5f6fc9a3f75853762ef55969527e7be14947cba4158ce8240a0c4",
+   "chain": "ethereum",
+   "timestamp": 1762819200,
+   "inputs": [
+    {
+     "address": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+     "value": 10.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x948347cfec5bf6e20be9bb9e1ed5cee55780f05e3332dc899ffd44910ebfb8e2",
+   "chain": "ethereum",
+   "timestamp": 1762821600,
+   "inputs": [
+    {
+     "address": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+     "value": 10.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x48290ffc16e56fc72d6cba452d88eae9b14656be5557d04a6d2ee062daaa9725",
+   "chain": "ethereum",
+   "timestamp": 1762824000,
+   "inputs": [
+    {
+     "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "value": 1.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x147fec0d608f2c8bc34bdee04d4fd6053550f86f1ee6715cc51a064c1963bd6a",
+   "chain": "ethereum",
+   "timestamp": 1762826400,
+   "inputs": [
+    {
+     "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "value": 1.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x4177bec2c1a44ef5766ac46740f5986e97622f99bd1f2b9d728468fe3b4496fd",
+   "chain": "ethereum",
+   "timestamp": 1762837200,
+   "inputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 2.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 2.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x7c177235341c2029c1724fc6c71bac3625e224b3f39534f9ad1084a007d1c465",
+   "chain": "ethereum",
+   "timestamp": 1762822800,
+   "inputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 6.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x1116ce8ac57913cb0b2c06a21599bfbbcc09b41e",
+     "value": 6.9
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x1698441f51cdd7d63a5f050c415c043eeb32f84c9fbf166154a73b076ed998ed",
+   "chain": "ethereum",
+   "timestamp": 1762825800,
+   "inputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 6.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x3bf90a2e588caa9bdd664dbdc7c323e41f69c0f3",
+     "value": 6.9
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x275c43cf702286cafc68695aa866b8dccf18694f2c999b897d5062603f2815c5",
+   "chain": "ethereum",
+   "timestamp": 1762828800,
+   "inputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 6.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xec1c36ebc9e34a22742c6d2b25e85313955928b2",
+     "value": 6.9
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xa209930b83cfc182810d250cca72443805796c7af1d9d9bf528ad8158600d51d",
+   "chain": "ethereum",
+   "timestamp": 1762840800,
+   "inputs": [
+    {
+     "address": "0x745686e4545d7a6894c037a7a54e4d3fc2af205f",
+     "value": 3.2
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 3.2
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x2c1036b4426135c306e60d58de328e2ce61c73bec130fec1731779cf4bd2790e",
+   "chain": "ethereum",
+   "timestamp": 1762992000,
+   "inputs": [
+    {
+     "address": "0x1c25675d941fab33291f0f4941965c021aa88bf6",
+     "value": 40.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x63d504ecdf6c656631ca2143a49c2969e00bf60e",
+     "value": 40.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xa0ab5d01cc683c38b9fd859884561a489f21b66145cd41b95f4a21d21b5859fa",
+   "chain": "ethereum",
+   "timestamp": 1763002800,
+   "inputs": [
+    {
+     "address": "0x63d504ecdf6c656631ca2143a49c2969e00bf60e",
+     "value": 12.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x491e3225b20bfb6a9ab4b4c14eb2e17503bd0108",
+     "value": 12.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x6c932956c574fc6c6fa0fd7f710ab5029735d62f7fc1d0283744878d62620d11",
+   "chain": "ethereum",
+   "timestamp": 1763006400,
+   "inputs": [
+    {
+     "address": "0x63d504ecdf6c656631ca2143a49c2969e00bf60e",
+     "value": 27.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x14e3e8a35f4b696d130549385600a8408b24398d",
+     "value": 27.9
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x1719ec15702434b780bcdd4b54f48fb1bb1686abfee586afc8a2fce4bd73ab6d",
+   "chain": "ethereum",
+   "timestamp": 1763164800,
+   "inputs": [
+    {
+     "address": "0xed8d83e7c1ecb38ae8580d8de77c3eb08e46f5fc",
+     "value": 5.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x491e3225b20bfb6a9ab4b4c14eb2e17503bd0108",
+     "value": 5.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x431217a18f04dbf867daabdfe12f2740a4a840f13a4b0ce778af4e2f6319174c",
+   "chain": "ethereum",
+   "timestamp": 1763683200,
+   "inputs": [
+    {
+     "address": "0x491e3225b20bfb6a9ab4b4c14eb2e17503bd0108",
+     "value": 4.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0xee9095e8f22318ee191d00feca151910709547ee",
+     "value": 4.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x2286fc03cdeafb3ea06f3fbd74f97ad2b3b00ed338c9fec70cb23e5ec245c811",
+   "chain": "ethereum",
+   "timestamp": 1763251200,
+   "inputs": [
+    {
+     "address": "0x9b2e52413e459e10f76c5a5bd41c968785c3064a",
+     "value": 120.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x7fe1c75836690fa638117e69e9cf039283ed1d2f",
+     "value": 120.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xa89bf5da861c2d39de5af06c5ef758184ae0be3d44af9c30dc000f826804c89d",
+   "chain": "ethereum",
+   "timestamp": 1763252400,
+   "inputs": [
+    {
+     "address": "0x7fe1c75836690fa638117e69e9cf039283ed1d2f",
+     "value": 10.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xc6a2c4e7db4e9aa212f2777339dbab5439c9ad70454174cd48747b4645980822",
+   "chain": "ethereum",
+   "timestamp": 1763252700,
+   "inputs": [
+    {
+     "address": "0x7fe1c75836690fa638117e69e9cf039283ed1d2f",
+     "value": 10.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "0xa2ef10cd1b6e7f629d6c0731a0867166d4201a1f49fab0f46f61921e1cc2dc9c",
+   "chain": "ethereum",
+   "timestamp": 1763253000,
+   "inputs": [
+    {
+     "address": "0x7fe1c75836690fa638117e69e9cf039283ed1d2f",
+     "value": 99.5
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x6c262e3bcf2f75ee819d29175c23d4bf96bc5b78",
+     "value": 99.5
+    }
+   ]
+  },
+  {
+   "tx_hash": "0x7e3ca6f2360cc564fa4e48b9bc18111800c82907553f7bde16fe0f616020f3c1",
+   "chain": "ethereum",
+   "timestamp": 1763078400,
+   "inputs": [
+    {
+     "address": "0x1c25675d941fab33291f0f4941965c021aa88bf6",
+     "value": 1.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "0x9b2e52413e459e10f76c5a5bd41c968785c3064a",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "tx_hash": "a6e4e117b4c423f7d0f834667b6dfb839217120223377ba6eef7647eac01b515",
+   "chain": "bitcoin",
+   "timestamp": 1762214400,
+   "inputs": [
+    {
+     "address": "bc1q30kf6u33xsqmxd8jmk7382lzpglw4usz",
+     "value": 2.5
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qrh8t8gnau7v3vhumvf2zm0knjp6rpd8a",
+     "value": 2.0
+    },
+    {
+     "address": "bc1qdqh2jvdrwrx8tx3gznh2lewv4fk2v3th",
+     "value": 0.4999
+    }
+   ]
+  },
+  {
+   "tx_hash": "cebcae3ca248718261c8fdfa8edc9046a36770fb2079551f58f8794c6a9d6d2e",
+   "chain": "bitcoin",
+   "timestamp": 1762221600,
+   "inputs": [
+    {
+     "address": "bc1qrh8t8gnau7v3vhumvf2zm0knjp6rpd8a",
+     "value": 2.0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qkrys95p6z47zcy0dkrk5ftp0d6a26a00",
+     "value": 0.05
+    },
+    {
+     "address": "bc1q97dzxr8kw92y00v08gquclxw3te97ks9",
+     "value": 1.9499
+    }
+   ]
+  },
+  {
+   "tx_hash": "a190c250578da12590866893463279fcbdd8a873a63be5be193921d38e9618b7",
+   "chain": "bitcoin",
+   "timestamp": 1762228800,
+   "inputs": [
+    {
+     "address": "bc1q97dzxr8kw92y00v08gquclxw3te97ks9",
+     "value": 1.9499
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qnkhts9qn2ffwj4z5hg5p0jp9u92rcs4e",
+     "value": 0.06
+    },
+    {
+     "address": "bc1qq2ymsuvw8fk2zl2ewczn25pvtseqvnp5",
+     "value": 1.8898
+    }
+   ]
+  },
+  {
+   "tx_hash": "6c53097bd05a3a0359d5a271f45e0a8a8e971047da514f6796ffbeaebeae5c86",
+   "chain": "bitcoin",
+   "timestamp": 1762236000,
+   "inputs": [
+    {
+     "address": "bc1qq2ymsuvw8fk2zl2ewczn25pvtseqvnp5",
+     "value": 1.8898
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qneq5c2zpp9n3vn6thn3c7tt84lq8lg9s",
+     "value": 0.07
+    },
+    {
+     "address": "bc1qhllr9lzawzvx5wfl5wqh8dxmrj68542c",
+     "value": 1.8197
+    }
+   ]
+  },
+  {
+   "tx_hash": "f929ad3451e5870bd10877310d00c516241d1464b83b3428f46b240234cf4eb6",
+   "chain": "bitcoin",
+   "timestamp": 1762243200,
+   "inputs": [
+    {
+     "address": "bc1qhllr9lzawzvx5wfl5wqh8dxmrj68542c",
+     "value": 1.8197
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qewdxqyqdlj3h4ulrx3q6hut4gh9d8w0s",
+     "value": 0.08
+    },
+    {
+     "address": "bc1qvpztvl84s9m26lpdje2k09rd63stma09",
+     "value": 1.7396
+    }
+   ]
+  },
+  {
+   "tx_hash": "f191b87e75e47000edf98aa3fece2ac5340ac4031b598a5eb842ff55cf7898d1",
+   "chain": "bitcoin",
+   "timestamp": 1762250400,
+   "inputs": [
+    {
+     "address": "bc1qvpztvl84s9m26lpdje2k09rd63stma09",
+     "value": 1.7396
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1ql27uqpzekapt0wmxmvrjzhpz8xhewr90",
+     "value": 0.09
+    },
+    {
+     "address": "bc1ql46nzw0uy6mmv2vd9zka5el4sjfxeg0c",
+     "value": 1.6495
+    }
+   ]
+  },
+  {
+   "tx_hash": "cd7e9bcf6dbbfb251514bac429abe19e3574c02640eb1238e1852ff188d30585",
+   "chain": "bitcoin",
+   "timestamp": 1762041600,
+   "inputs": [
+    {
+     "address": "bc1q4qgmzn9532203cem75p7xlk6337epqw5",
+     "value": 1.4
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qaj033k6yhg8pv0zxgf965ltmuqmp5rkt",
+     "value": 0.6
+    },
+    {
+     "address": "bc1qz8wzgeas0lt8ak39u0g0a6gruney64k2",
+     "value": 0.7999
+    }
+   ]
+  },
+  {
+   "tx_hash": "642490d7c8ae3142f638930f3d217400dae856112f789a9dce90ee0f01944e96",
+   "chain": "bitcoin",
+   "timestamp": 1762128000,
+   "inputs": [
+    {
+     "address": "bc1qqn395wfkmd92tk7p8wvk4u4requ9tfkp",
+     "value": 0.9
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qh8ukj2aw4edgj2rj70d6pm3vmjrjeml2",
+     "value": 0.45
+    },
+    {
+     "address": "bc1q7afy9852s9yxd5zpy7mfe5gtxrh95svw",
+     "value": 0.4499
+    }
+   ]
+  },
+  {
+   "tx_hash": "2aae76c850786b9cc8110750e3dba04c447262fd773169f48efe2a6767cdcee2",
+   "chain": "bitcoin",
+   "timestamp": 1762131600,
+   "inputs": [
+    {
+     "address": "bc1qq20x7vrt4uhc2xa7c4ez9fg8n9qyymqy",
+     "value": 0.3
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qv5w60rm29m8l0j62dyvfs77lgpyvu2lv",
+     "value": 0.25
+    },
+    {
+     "address": "bc1qjqfn9wxme3m8ud8w6l67dr0f6257xayu",
+     "value": 0.0499
+    }
+   ]
+  },
+  {
+   "tx_hash": "cb48649268ce6835ac4f5059facb417a00cbb49d53b0827818d39c9f96c37a0c",
+   "chain": "bitcoin",
+   "timestamp": 1761955200,
+   "inputs": [
+    {
+     "address": "bc1qnn3jg0wg0d5yy9j6awxvrs5xx542qnwm",
+     "value": 0.3
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1q3lln5wlk6pzgjx29rs9deawyk8v92mkl",
+     "value": 0.2
+    },
+    {
+     "address": "bc1qfs9gmyv0q8xx3q536p66vz3alvq4cq7p",
+     "value": 0.0999
+    }
+   ]
+  },
+  {
+   "tx_hash": "e3383ab06bba7a6a3dd3b18b26486aa894462d4902b0d505d4d567d2e013a992",
+   "chain": "bitcoin",
+   "timestamp": 1762473600,
+   "inputs": [
+    {
+     "address": "bc1qaj033k6yhg8pv0zxgf965ltmuqmp5rkt",
+     "value": 0.6
+    },
+    {
+     "address": "bc1qh8ukj2aw4edgj2rj70d6pm3vmjrjeml2",
+     "value": 0.45
+    },
+    {
+     "address": "bc1qv5w60rm29m8l0j62dyvfs77lgpyvu2lv",
+     "value": 0.25
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1q3lln5wlk6pzgjx29rs9deawyk8v92mkl",
+     "value": 0.8
+    },
+    {
+     "address": "bc1q0a3neg63sf5nekpvpfs46gxu3glr4xx4",
+     "value": 0.4998
+    }
+   ]
+  },
+  {
+   "tx_hash": "ac85856a57ea0050914a1a0679452d72cfda8d285579bc54688b0b3e3068f1b5",
+   "chain": "bitcoin",
+   "timestamp": 1762732800,
+   "inputs": [
+    {
+     "address": "bc1q0a3neg63sf5nekpvpfs46gxu3glr4xx4",
+     "value": 0.4998
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1q4qgmzn9532203cem75p7xlk6337epqw5",
+     "value": 0.4997
+    }
+   ]
+  },
+  {
+   "tx_hash": "4a59b2424320171e363d8fd8b21afcbd20ae3b85ed18b5427c6fa8ae522a216c",
+   "chain": "bitcoin",
+   "timestamp": 1762300800,
+   "inputs": [
+    {
+     "address": "bc1q4qgmzn9532203cem75p7xlk6337epqw5",
+     "value": 0.5
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qca60prx6u9wlgklvn4mcnayas9frhpv6",
+     "value": 0.2
+    },
+    {
+     "address": "bc1qva30v5vvpxs8qkreqxlcemyvqqjvct8w",
+     "value": 0.2999
+    }
+   ]
+  },
+  {
+   "tx_hash": "8ed657a42af181acc10650f70c03260310a9036adc5506c7dc8ad524053fa2e1",
+   "chain": "bitcoin",
+   "timestamp": 1764547200,
+   "inputs": [
+    {
+     "address": "bc1qca60prx6u9wlgklvn4mcnayas9frhpv6",
+     "value": 0.2
+    }
+   ],
+   "outputs": [
+    {
+     "address": "bc1qz4zz02telfkf5tvtla3fc03adc8xj4kh",
+     "value": 0.1999
+    }
+   ]
+  }
+ ]
+}

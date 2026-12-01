@@ -1,0 +1,20 @@
+# Active risk rules and their weights (points). The score is the sum of the points, capped at 100.
+# Adding a rule: write one RiskRule class in app/domain/rules/rules.py and add one entry here.
+rules:
+  sanctions_proximity:
+    weight: 50
+    max_hops: 3        # look this many hops away for sanctioned addresses
+    decay: 0.5         # points halve with every extra hop
+  mixer_exposure:
+    weight: 40
+    threshold: 0.10    # fires when more than 10% of the funds received or sent involve mixers
+    saturation: 0.5    # full weight at 50%
+  illicit_counterparty:
+    weight: 30
+  peel_chain:
+    weight: 25
+    min_length: 3
+  fast_pass_through:
+    weight: 15
+    max_median_seconds: 3600
+    min_forward_ratio: 0.9

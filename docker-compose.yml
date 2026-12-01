@@ -1,0 +1,70 @@
+# ChainTrace - the whole system with one command:   docker compose up --build
+#   web  http://localhost:8080        API docs  http://localhost:8080/api/docs
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: chaintrace
+      POSTGRES_USER: chaintrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chaintrace}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chaintrace"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  chain:                       # local Ethereum node + ReportRegistry deployment
+    build: ./contracts
+    environment:
+      DEPLOYMENT_FILE: /deploy/localhost.json
+    volumes: [deploy:/deploy]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/deploy/localhost.json"]
+      interval: 3s
+      retries: 40
+
+  api:
+    build: ./backend
+    environment: &backend-env
+      DATABASE_URL: postgresql+psycopg://chaintrace:${POSTGRES_PASSWORD:-chaintrace}@db:5432/chaintrace
+      REDIS_URL: redis://redis:6379/0
+      QUEUE_MODE: queue
+      DATA_SOURCE: ${DATA_SOURCE:-auto}
+      ETHERSCAN_API_KEY: ${ETHERSCAN_API_KEY:-}
+      ETH_RPC_URL: http://chain:8545
+      REGISTRY_DEPLOYMENT_FILE: /deploy/localhost.json
+      CORS_ORIGINS: http://localhost:8080
+    volumes: [deploy:/deploy:ro]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      chain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      retries: 20
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *backend-env
+    volumes: [deploy:/deploy:ro]
+    depends_on:
+      api: {condition: service_healthy}   # the API creates the tables and seeds the labels
+
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  deploy:

@@ -1,0 +1,6 @@
+address,chain,name,category,source
+0x12d66f87a04a9e220743712ce6d9bb1b5616b8fc,ethereum,Tornado Cash 0.1 ETH pool,mixer,public contract (Etherscan label)
+0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936,ethereum,Tornado Cash 1 ETH pool,mixer,public contract (Etherscan label)
+0x910cbd523d972eb0a6f4cae4618ad62622b39dbf,ethereum,Tornado Cash 10 ETH pool,mixer,public contract (Etherscan label)
+0xa160cdab225685da1d56aa342ad8841c3b53f291,ethereum,Tornado Cash 100 ETH pool,mixer,public contract (Etherscan label)
+0xd90e2f925da726b50c4ed8d0fb90ad053324f31b,ethereum,Tornado Cash router,mixer,public contract (Etherscan label)
